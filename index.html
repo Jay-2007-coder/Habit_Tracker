@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HabitFlow — A premium habit tracker for students focused on consistency, discipline, and productivity." />
+  <title>HabitFlow — Your Productivity System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">⚡</div>
+        <span class="logo-text">HabitFlow</span>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle" title="Toggle Sidebar">☰</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" id="nav-dashboard" data-view="dashboard">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" id="nav-habits" data-view="habits">
+        <span class="nav-icon">✅</span>
+        <span class="nav-label">My Habits</span>
+      </a>
+      <a href="#" class="nav-item" id="nav-weekly" data-view="weekly">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label">Weekly Review</span>
+      </a>
+      <a href="#" class="nav-item" id="nav-monthly" data-view="monthly">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Analytics</span>
+      </a>
+      <a href="#" class="nav-item" id="nav-rewards" data-view="rewards">
+        <span class="nav-icon">🏆</span>
+        <span class="nav-label">Rewards</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-level-card">
+        <div class="user-avatar" id="sidebar-avatar">🎓</div>
+        <div class="user-info">
+          <span class="user-name" id="sidebar-username">Student</span>
+          <div class="xp-bar-mini">
+            <div class="xp-fill-mini" id="sidebar-xp"></div>
+          </div>
+          <span class="user-level-text" id="sidebar-level">Lvl 1 — Beginner</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ===== DASHBOARD VIEW ===== -->
+    <section class="view active" id="view-dashboard">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title" id="dashboard-greeting">Good Morning ⚡</h1>
+          <p class="view-subtitle" id="dashboard-date">Today · Tuesday, April 2026</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-ghost" id="btn-add-habit-quick" title="Add New Habit">+ New Habit</button>
+        </div>
+      </div>
+
+      <!-- Motivational Quote -->
+      <div class="quote-card glass-card" id="quote-card">
+        <span class="quote-icon">💬</span>
+        <p class="quote-text" id="quote-text">Loading quote...</p>
+        <button class="quote-refresh" id="btn-refresh-quote" title="New Quote">↻</button>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <div class="stat-card glass-card" id="stat-streak">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-body">
+            <div class="stat-value" id="stat-streak-val">0</div>
+            <div class="stat-label">Day Streak</div>
+          </div>
+        </div>
+        <div class="stat-card glass-card" id="stat-completion">
+          <div class="stat-icon">✅</div>
+          <div class="stat-body">
+            <div class="stat-value" id="stat-completion-val">0%</div>
+            <div class="stat-label">Today's Progress</div>
+          </div>
+        </div>
+        <div class="stat-card glass-card" id="stat-xp">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-body">
+            <div class="stat-value" id="stat-xp-val">0 XP</div>
+            <div class="stat-label">Total XP</div>
+          </div>
+        </div>
+        <div class="stat-card glass-card" id="stat-habits-done">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-body">
+            <div class="stat-value" id="stat-habits-done-val">0/0</div>
+            <div class="stat-label">Habits Done</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Burnout Alert (hidden by default) -->
+      <div class="burnout-alert glass-card" id="burnout-alert" style="display:none;">
+        <span class="burnout-icon">⚠️</span>
+        <div>
+          <strong>Burnout Detected</strong>
+          <p id="burnout-message">Your consistency has dropped. Consider reducing habit load or taking a structured break.</p>
+        </div>
+        <button class="btn btn-sm btn-ghost" id="btn-dismiss-burnout">Dismiss</button>
+      </div>
+
+      <!-- Today's Habits -->
+      <div class="section-header">
+        <h2 class="section-title">Today's Habits</h2>
+        <div class="category-filters">
+          <button class="filter-btn active" data-cat="all">All</button>
+          <button class="filter-btn" data-cat="Health">🏃 Health</button>
+          <button class="filter-btn" data-cat="Study">📚 Study</button>
+          <button class="filter-btn" data-cat="Skills">💡 Skills</button>
+          <button class="filter-btn" data-cat="Personal Growth">🌱 Growth</button>
+        </div>
+      </div>
+
+      <div class="habits-list" id="today-habits-list">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- AI Suggestions Panel -->
+      <div class="ai-panel glass-card" id="ai-panel">
+        <div class="ai-panel-header">
+          <span class="ai-icon">🤖</span>
+          <h3>AI Habit Coach</h3>
+          <button class="btn btn-sm btn-accent" id="btn-ai-suggest">Analyze & Suggest</button>
+        </div>
+        <div class="ai-suggestions" id="ai-suggestions">
+          <p class="ai-placeholder">Click "Analyze & Suggest" to get personalized recommendations based on your habit data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HABITS MANAGER VIEW ===== -->
+    <section class="view" id="view-habits">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">My Habits</h1>
+          <p class="view-subtitle">Manage, prioritize, and configure your habit stack</p>
+        </div>
+        <button class="btn btn-accent" id="btn-add-habit">+ Add Habit</button>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="tab-bar" id="habits-tab-bar">
+        <button class="tab active" data-tab="all">All Habits</button>
+        <button class="tab" data-tab="Health">🏃 Health</button>
+        <button class="tab" data-tab="Study">📚 Study</button>
+        <button class="tab" data-tab="Skills">💡 Skills</button>
+        <button class="tab" data-tab="Personal Growth">🌱 Growth</button>
+      </div>
+
+      <div class="habits-grid" id="habits-manager-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ===== WEEKLY VIEW ===== -->
+    <section class="view" id="view-weekly">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Weekly Review</h1>
+          <p class="view-subtitle" id="weekly-range">This Week</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-ghost" id="btn-prev-week">← Prev</button>
+          <button class="btn btn-ghost" id="btn-next-week">Next →</button>
+        </div>
+      </div>
+
+      <!-- Weekly Summary Cards -->
+      <div class="stats-row" id="weekly-stats-row">
+        <div class="stat-card glass-card">
+          <div class="stat-icon">📈</div>
+          <div class="stat-body">
+            <div class="stat-value" id="weekly-completion-rate">0%</div>
+            <div class="stat-label">Week Completion</div>
+          </div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-body">
+            <div class="stat-value" id="weekly-best-streak">0</div>
+            <div class="stat-label">Best Streak</div>
+          </div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-body">
+            <div class="stat-value" id="weekly-xp-earned">0</div>
+            <div class="stat-label">XP Earned</div>
+          </div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon">🏅</div>
+          <div class="stat-body">
+            <div class="stat-value" id="weekly-top-cat">—</div>
+            <div class="stat-label">Best Category</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Heatmap Grid -->
+      <div class="glass-card weekly-heatmap-section">
+        <h3 class="section-title-sm">7-Day Habit Heatmap</h3>
+        <div class="heatmap-grid" id="weekly-heatmap">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Per-Habit Weekly Breakdown -->
+      <div class="glass-card weekly-breakdown">
+        <h3 class="section-title-sm">Habit Performance</h3>
+        <div id="weekly-habit-breakdown"></div>
+      </div>
+
+      <!-- Category Bars -->
+      <div class="glass-card">
+        <h3 class="section-title-sm">Category Breakdown</h3>
+        <div id="weekly-category-breakdown"></div>
+      </div>
+    </section>
+
+    <!-- ===== MONTHLY ANALYTICS VIEW ===== -->
+    <section class="view" id="view-monthly">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Monthly Analytics</h1>
+          <p class="view-subtitle" id="monthly-month-label">April 2026</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-ghost" id="btn-prev-month">← Prev</button>
+          <button class="btn btn-ghost" id="btn-next-month">Next →</button>
+        </div>
+      </div>
+
+      <!-- Monthly KPIs -->
+      <div class="stats-row">
+        <div class="stat-card glass-card">
+          <div class="stat-icon">📅</div>
+          <div class="stat-body">
+            <div class="stat-value" id="monthly-total-completions">0</div>
+            <div class="stat-label">Total Completions</div>
+          </div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-body">
+            <div class="stat-value" id="monthly-avg-daily">0%</div>
+            <div class="stat-label">Avg Daily Rate</div>
+          </div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-body">
+            <div class="stat-value" id="monthly-longest-streak">0</div>
+            <div class="stat-label">Longest Streak</div>
+          </div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-body">
+            <div class="stat-value" id="monthly-xp-total">0</div>
+            <div class="stat-label">XP Earned</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Month Calendar Heatmap -->
+      <div class="glass-card">
+        <h3 class="section-title-sm">Month Calendar</h3>
+        <div class="calendar-grid" id="monthly-calendar"></div>
+      </div>
+
+      <!-- 30-Day Trend Chart -->
+      <div class="glass-card">
+        <h3 class="section-title-sm">30-Day Completion Trend</h3>
+        <div class="bar-chart-container">
+          <canvas id="monthly-bar-chart" height="120"></canvas>
+        </div>
+      </div>
+
+      <!-- Performance Insights -->
+      <div class="glass-card">
+        <h3 class="section-title-sm">🤖 Performance Insights</h3>
+        <div id="monthly-insights"></div>
+      </div>
+    </section>
+
+    <!-- ===== REWARDS VIEW ===== -->
+    <section class="view" id="view-rewards">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Rewards & Achievements</h1>
+          <p class="view-subtitle">Your habit discipline, quantified</p>
+        </div>
+      </div>
+
+      <!-- Level Card -->
+      <div class="level-card glass-card">
+        <div class="level-avatar" id="rewards-avatar">🎓</div>
+        <div class="level-details">
+          <h2 id="rewards-level-title">Level 1 — Beginner</h2>
+          <p id="rewards-level-subtitle">Keep going! Every habit counts.</p>
+          <div class="xp-bar-large">
+            <div class="xp-fill-large" id="rewards-xp-fill"></div>
+          </div>
+          <span class="xp-label" id="rewards-xp-label">0 / 200 XP</span>
+        </div>
+        <div class="points-badge">
+          <div class="points-value" id="rewards-points">0</div>
+          <div class="points-label">Points</div>
+        </div>
+      </div>
+
+      <!-- Badges Grid -->
+      <div class="glass-card">
+        <h3 class="section-title-sm">🏅 Badges</h3>
+        <div class="badges-grid" id="badges-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Milestones -->
+      <div class="glass-card">
+        <h3 class="section-title-sm">🎯 Milestones</h3>
+        <div id="milestones-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== ADD / EDIT HABIT MODAL ===== -->
+  <div class="modal-overlay" id="habit-modal-overlay" style="display:none;">
+    <div class="modal glass-card" id="habit-modal">
+      <div class="modal-header">
+        <h2 id="modal-title">Add New Habit</h2>
+        <button class="modal-close" id="btn-modal-close">✕</button>
+      </div>
+      <form id="habit-form" class="modal-form">
+        <input type="hidden" id="habit-id" />
+
+        <div class="form-group">
+          <label for="habit-name">Habit Name *</label>
+          <input type="text" id="habit-name" placeholder="e.g., Read 30 minutes" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="habit-category">Category</label>
+            <select id="habit-category">
+              <option value="Health">🏃 Health</option>
+              <option value="Study">📚 Study</option>
+              <option value="Skills">💡 Skills</option>
+              <option value="Personal Growth">🌱 Personal Growth</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="habit-difficulty">Difficulty</label>
+            <select id="habit-difficulty">
+              <option value="easy">🟢 Easy</option>
+              <option value="medium">🟡 Medium</option>
+              <option value="hard">🔴 Hard</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="habit-time">Time Block</label>
+            <select id="habit-time">
+              <option value="Morning">🌅 Morning</option>
+              <option value="Afternoon">☀️ Afternoon</option>
+              <option value="Evening">🌙 Evening</option>
+              <option value="Anytime">🕐 Anytime</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="habit-duration">Duration (min)</label>
+            <input type="number" id="habit-duration" placeholder="30" min="1" max="480" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="habit-description">Notes / Why this habit?</label>
+          <textarea id="habit-description" placeholder="Why is this important to you?" rows="2"></textarea>
+        </div>
+
+        <div class="form-check">
+          <input type="checkbox" id="habit-priority" />
+          <label for="habit-priority">⭐ High Priority (80/20 Habit)</label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btn-cancel-habit">Cancel</button>
+          <button type="submit" class="btn btn-accent" id="btn-save-habit">Save Habit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
