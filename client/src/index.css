@@ -202,7 +202,11 @@ canvas { display: block; width: 100% !important; }
 /* =====================================================
    APP LAYOUT
    ===================================================== */
-.app-layout { display: flex; min-height: 100vh; }
+.app-layout { display: flex; min-height: 100vh; position: relative; }
+.mobile-header { display: none; }
+.mobile-overlay { display: none; }
+.mobile-only { display: none !important; }
+.desktop-only { display: block; }
 
 /* SIDEBAR */
 .sidebar {
@@ -735,13 +739,47 @@ canvas { display: block; width: 100% !important; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
 
 @media (max-width: 768px) {
-  .sidebar { position: fixed; left: -240px; transition: left var(--transition); }
+  .desktop-only { display: none !important; }
+  .mobile-only { display: block !important; }
+  
+  .app-layout { flex-direction: column; }
+  
+  .mobile-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px; background: rgba(16, 20, 30, 0.85);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    position: sticky; top: 0; z-index: 90;
+  }
+  .mobile-menu-btn {
+    background: rgba(255,255,255,0.05); color: var(--text-primary);
+    border: 1px solid var(--glass-border); border-radius: var(--radius-sm);
+    width: 36px; height: 36px; font-size: 18px; display: flex;
+    align-items: center; justify-content: center;
+  }
+  
+  .mobile-overlay {
+    display: block; position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px); z-index: 95; animation: fadeIn 0.2s ease;
+  }
+
+  .sidebar { 
+    position: fixed; left: -280px; width: 280px; min-width: 280px;
+    z-index: 100; transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+  }
   .sidebar.mobile-open { left: 0; }
+  .sidebar .logo { display: flex !important; }
+  .sidebar .logo-text, .sidebar .nav-label, .sidebar .user-info { display: block !important; }
+  
   .main-content { padding: 20px 16px; }
-  .view-title { font-size: 22px; }
+  .view-title { font-size: 24px; }
   .stats-row { grid-template-columns: 1fr 1fr; }
   .habits-grid { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
+  
+  .level-card { flex-direction: column; text-align: center; }
+  .points-badge { margin-top: 10px; }
 }
 
 /* Utility */

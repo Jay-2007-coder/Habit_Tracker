@@ -23,7 +23,7 @@ const NAV_ITEMS = [
   { id: 'rewards',   icon: '🏆', label: 'Rewards' },
 ];
 
-export default function Sidebar({ activeView, onNavigate, collapsed, onToggle, xp }) {
+export default function Sidebar({ activeView, onNavigate, collapsed, onToggle, mobileOpen, onCloseMobile, xp }) {
   const { user, logout } = useAuth();
 
   const lvl     = getLevel(xp);
@@ -31,14 +31,17 @@ export default function Sidebar({ activeView, onNavigate, collapsed, onToggle, x
   const nextLvl = LEVELS[lvlIdx + 1] || { ...lvl, max: lvl.min + 1000 };
   const pct     = Math.min(100, ((xp - lvl.min) / (nextLvl.max - lvl.min)) * 100);
 
+  const sidebarClass = `sidebar${collapsed ? ' collapsed' : ''}${mobileOpen ? ' mobile-open' : ''}`;
+
   return (
-    <aside className={`sidebar${collapsed ? ' collapsed' : ''}`} aria-label="Main navigation">
+    <aside className={sidebarClass} aria-label="Main navigation">
       <div className="sidebar-header">
         <div className="logo">
           <div className="logo-icon">⚡</div>
           {!collapsed && <span className="logo-text">HabitFlow</span>}
         </div>
-        <button className="sidebar-toggle" onClick={onToggle} title="Toggle Sidebar">☰</button>
+        <button className="sidebar-toggle desktop-only" onClick={onToggle} title="Toggle Sidebar">☰</button>
+        <button className="sidebar-toggle mobile-only" onClick={onCloseMobile} title="Close Sidebar">✕</button>
       </div>
 
       <nav className="sidebar-nav">

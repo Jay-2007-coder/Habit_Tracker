@@ -22,6 +22,7 @@ function AppLayout() {
   const [loading,     setLoading]     = useState(true);
   const [view,        setView]        = useState('dashboard');
   const [collapsed,   setCollapsed]   = useState(false);
+  const [mobileOpen,  setMobileOpen]  = useState(false);
   const [showAddModal,setShowAddModal]= useState(false);
   const [toast,       setToast]       = useState({ msg:'', type:'' });
 
@@ -94,13 +95,31 @@ function AppLayout() {
 
   return (
     <div className="app-layout">
+      {/* Mobile Top Header */}
+      <div className="mobile-header">
+        <div className="logo">
+          <div className="logo-icon">⚡</div>
+          <span className="logo-text">HabitFlow</span>
+        </div>
+        <button className="mobile-menu-btn" onClick={() => setMobileOpen(true)}>
+          ☰
+        </button>
+      </div>
+
       <Sidebar
         activeView={view}
-        onNavigate={setView}
+        onNavigate={(v) => { setView(v); setMobileOpen(false); }}
         collapsed={collapsed}
         onToggle={() => setCollapsed(c=>!c)}
+        mobileOpen={mobileOpen}
+        onCloseMobile={() => setMobileOpen(false)}
         xp={xp}
       />
+
+      {/* Overlay to dim background when sidebar is open on mobile */}
+      {mobileOpen && (
+        <div className="mobile-overlay" onClick={() => setMobileOpen(false)} />
+      )}
 
       <main className="main-content">
         {loading ? (
